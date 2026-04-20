@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: "JetBrains Mono", -apple-system, system-ui, "Microsoft YaHei", sans-serif;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    color: #222;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+main {
+    text-align: center;
+}
+
+.logo-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.logo {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    text-align: left;
+    margin: 0;
+}
+
+.logo-text-up {
+    margin: 0 0 -5px 0;
+    font-size: 20px;
+    opacity: 0.7;
+}
+
+.logo-text-down {
+    margin: 0;
+    font-size: 40px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.link-group {
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.main-link {
+    color: #222;
+    transition: all 0.25s;
+    line-height: 3.3rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 4px;
+}
+
+.main-link:hover {
+    color: #5887FC;
+    text-decoration: none;
+}
+
+.separator {
+    opacity: 0.7;
+    user-select: none;
+}
+
+footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+#colormode {
+    position: fixed;
+    bottom: 1em;
+    right: 1em;
+    color: #222;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#colormode:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+/* Dark mode */
+[data-theme='dark'] body {
+    background-color: #1d1d1d;
+    color: rgba(255,255,255,0.9);
+}
+
+[data-theme='dark'] .main-link {
+    color: rgba(255,255,255,0.9);
+}
+
+[data-theme='dark'] .main-link:hover {
+    color: #5887FC;
+}
+
+[data-theme='dark'] #colormode {
+    color: rgba(255,255,255,0.9);
+}
+
+[data-theme='dark'] #colormode:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Tooltip */
+.main-link {
+    position: relative;
+}
+
+.main-link::after {
+    content: attr(data-title);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: #333;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+    font-family: "JetBrains Mono", -apple-system, system-ui, "Microsoft YaHei", sans-serif;
+}
+
+.main-link:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+[data-theme='dark'] .main-link::after {
+    background: #444;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .logo-text-down {
+        font-size: 28px;
+    }
+    .logo-text-up {
+        font-size: 16px;
+    }
+    .logo {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+    .link-group {
+        gap: 6px;
+    }
+}
